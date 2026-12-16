@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SISTEM K | Official News & Product Stage</title>
+<style>
+:root{--gold:#d7b45b;--gold2:#f2d98a;--bg:#090a0c;--panel:#151619;--muted:#aaa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#fff}
+header{background:#101114;border-bottom:1px solid #49391c;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:bold;letter-spacing:4px;color:var(--gold);cursor:pointer}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#ddd;cursor:pointer;font-size:13px;padding:4px 0;border-bottom:2px solid transparent}
+nav button:hover,nav button.on{color:var(--gold);border-bottom-color:var(--gold)}
+nav button.star{color:var(--gold2);font-weight:bold}
+.page{display:none}
+.page.active{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec{padding:65px 7%}
+.hero{padding:85px 8%;text-align:center;background:radial-gradient(ellipse at top,#493719,#111 55%,#090a0c)}
+.hero small{letter-spacing:5px;color:var(--gold)}
+.hero h1{font-size:clamp(45px,9vw,90px);color:var(--gold);margin:25px 0;letter-spacing:8px}
+.hero h2{font-weight:normal;color:#ddd}
+.hero p{color:#ccc;line-height:1.8;max-width:650px;margin:20px auto 0}
+.btn{display:inline-block;background:var(--gold);color:#111;padding:13px 22px;border:0;border-radius:5px;font-weight:bold;cursor:pointer;margin:22px 6px 0;text-decoration:none;font-size:14px}
+.btn.ghost{background:none;color:var(--gold);border:1px solid var(--gold)}
+.btn:hover{filter:brightness(1.1)}
+.heading{text-align:center;margin-bottom:35px}
+.heading small{color:var(--gold);letter-spacing:3px}
+.heading h2{font-size:32px;margin:12px 0}
+.heading p{color:var(--muted)}
+.search{display:block;width:100%;max-width:600px;margin:0 auto 30px;padding:14px;background:#17181b;border:1px solid #514124;border-radius:6px;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid #332b1d;border-radius:10px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.visual{height:145px;background:linear-gradient(135deg,#493719,#171717);display:grid;place-items:center;font-size:45px;color:var(--gold);position:relative}
+.content{padding:20px}
+.content small{color:var(--gold)}
+.content h3{margin:12px 0}
+.content p{font-size:14px;line-height:1.7;color:#aaa}
+.read{background:none;border:0;color:var(--gold);margin-top:15px;cursor:pointer;font-weight:bold;font-size:14px}
+#article{max-width:850px;margin:auto;line-height:1.9}
+#article h2{color:var(--gold);margin-bottom:20px}
+#article p{color:#ccc;margin:15px 0}
+.event{background:linear-gradient(120deg,#30230e,#121212);border:1px solid #574322;padding:35px;text-align:center;border-radius:12px}
+.event h2{font-size:35px;color:var(--gold);margin:15px}
+.event p{color:#ccc;line-height:1.7}
+
+/* Spotlight beranda */
+.spot{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;background:linear-gradient(120deg,#30230e,#121212);border:1px solid var(--gold);border-radius:14px;padding:35px;box-shadow:0 0 40px #d7b45b1f}
+.spot small{color:var(--gold);letter-spacing:3px}
+.spot h2{font-size:36px;color:var(--gold);margin:12px 0}
+.spot p{color:#ccc;line-height:1.8}
+.spot .art{display:grid;place-items:center;min-height:200px}
+
+/* Panggung produk */
+.stagehero{position:relative;overflow:hidden;text-align:center;padding:80px 7% 60px;background:radial-gradient(ellipse at 50% 0%,#5a4420,#141108 55%,#090a0c)}
+.stagehero::before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 0%,transparent 0 40deg,#d7b45b14 50deg,transparent 60deg 120deg,#d7b45b14 130deg,transparent 140deg);animation:sweep 14s linear infinite;pointer-events:none}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.stagehero>*{position:relative}
+.bigstar{font-size:90px;color:var(--gold);display:inline-block;animation:float 4s ease-in-out infinite;text-shadow:0 0 30px #d7b45b99,0 0 70px #d7b45b55}
+@keyframes float{50%{transform:translateY(-14px) scale(1.05)}}
+.stagehero .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 14px;border-radius:20px;font-size:12px;letter-spacing:2px}
+.stagehero .brand{color:var(--gold);letter-spacing:5px;font-size:12px;margin-bottom:18px}
+.stagehero h1{font-size:clamp(38px,8vw,72px);color:var(--gold);letter-spacing:6px;margin:18px 0 8px}
+.stagehero .tagline{color:#ddd;font-size:18px}
+.cd{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.cd div{background:#0d0d0f;border:1px solid #574322;border-radius:10px;padding:14px 16px;min-width:74px}
+.cd b{display:block;font-size:28px;color:var(--gold)}
+.cd span{font-size:11px;color:#999;letter-spacing:2px}
+.cdnote{margin-top:28px;color:var(--gold)}
+.pstage{display:grid;grid-template-columns:1fr 1.2fr;max-width:1000px;margin:0 auto;border:1px solid var(--gold);border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#30230e,#121212);box-shadow:0 0 50px #d7b45b22}
+.pmedia{position:relative;display:grid;place-items:center;min-height:340px;background:radial-gradient(circle at 50% 40%,#5a4420,#17130a 70%)}
+.pmedia img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pmedia .bigstar{font-size:130px}
+.pchip{position:absolute;top:16px;left:16px;background:var(--gold);color:#111;font-size:11px;letter-spacing:2px;font-weight:bold;padding:6px 12px;border-radius:20px;z-index:1}
+.pchip.sold{background:#b33;color:#fff}
+.pinfo{padding:34px}
+.pinfo small{color:var(--gold);letter-spacing:2px}
+.pinfo h3{font-size:34px;color:var(--gold);margin:10px 0 12px;letter-spacing:3px}
+.pinfo p{color:#ccc;line-height:1.8;font-size:14px}
+.plist{list-style:none;margin-top:22px;display:grid;gap:15px}
+.plist li{display:flex;gap:14px;align-items:flex-start}
+.plist i{font-style:normal;font-size:22px;color:var(--gold);width:28px;text-align:center}
+.plist b{display:block;font-size:15px;margin-bottom:2px}
+.plist span{color:#aaa;font-size:13px;line-height:1.6}
+.specs{max-width:700px;margin:0 auto;border:1px solid #332b1d;border-radius:10px;overflow:hidden}
+.specs div{display:flex;justify-content:space-between;gap:15px;padding:14px 20px;background:var(--panel);border-bottom:1px solid #26221a;font-size:14px}
+.specs div:last-child{border:0}
+.specs span{color:var(--muted)}
+.specs b{color:var(--gold);text-align:right}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;max-width:1000px;margin:0 auto}
+.shot{aspect-ratio:4/5;max-height:300px;border:1px dashed #574322;border-radius:14px;display:grid;place-items:center;text-align:center;color:#777;font-size:13px;background:#101114;padding:12px;overflow:hidden}
+.shot b{display:block;color:var(--gold);font-size:30px;margin-bottom:8px}
+.shot img{width:100%;height:100%;object-fit:cover}
+
+/* Panel admin */
+.adm{max-width:860px;margin:0 auto}
+.adm label{display:block;color:var(--muted);font-size:12px;margin-bottom:14px}
+.adm input,.adm select,.adm textarea{display:block;width:100%;margin-top:6px;padding:11px;background:#17181b;border:1px solid #514124;border-radius:6px;color:#fff;font-size:14px;font-family:inherit}
+.adm textarea{min-height:90px;resize:vertical}
+.acard{background:var(--panel);border:1px solid #332b1d;border-radius:12px;padding:22px;margin-bottom:20px}
+.acard h3{color:var(--gold);margin-bottom:16px;font-size:16px}
+.acard h4{color:var(--muted);font-size:12px;letter-spacing:2px;margin:18px 0 10px;font-weight:normal}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.arow{display:grid;grid-template-columns:64px 1fr 2fr 40px;gap:8px;margin-bottom:8px}
+.arow.hrow{grid-template-columns:150px 1fr 1fr 40px}
+.arow input{margin-top:0!important}
+.xbtn{background:#2a1c1c;border:1px solid #5a2e2e;color:#ef6b63;border-radius:6px;cursor:pointer}
+.sbtn{background:none;border:1px dashed var(--gold);color:var(--gold);border-radius:6px;padding:9px 14px;cursor:pointer;font-size:13px;margin-top:6px}
+.ainfo{max-width:860px;margin:0 auto 24px;background:#1a160c;border:1px solid #574322;border-radius:10px;padding:16px 20px;color:#cdbb8a;font-size:13px;line-height:1.7}
+.sbar{position:sticky;bottom:0;background:#101114;border-top:1px solid #49391c;padding:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:9}
+.sbar .btn{margin:0;padding:10px 14px;font-size:12px}
+.gate{max-width:360px;margin:0 auto;text-align:center}
+.gate .btn{margin-top:14px}
+.prev{width:100%;max-width:260px;aspect-ratio:1/1;border:1px dashed #574322;border-radius:10px;display:grid;place-items:center;color:#777;font-size:12px;overflow:hidden;margin-bottom:12px;background:#101114}
+.prev img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--gold);color:#111;padding:12px 20px;border-radius:8px;font-size:13px;font-weight:bold;z-index:99;max-width:90%;text-align:center;box-shadow:0 6px 30px #000a}
+@media(max-width:650px){.arow,.arow.hrow{grid-template-columns:1fr 40px}.arow input:nth-child(n+3):not(:last-child){grid-column:1}}
+
+/* Berita & galeri */
+.visual{overflow:hidden}
+.visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmeta{color:#8a7a52;font-size:12px;margin-top:4px}
+#article .cover{width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin:10px 0 6px;display:block}
+.gcard .gmedia{aspect-ratio:16/10;background:#101114;overflow:hidden;cursor:zoom-in}
+.gcard .gmedia.vid{cursor:default}
+.gcard .gmedia img,.gcard .gmedia video,.gcard .gmedia iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.empty{text-align:center;color:#888;grid-column:1/-1;padding:30px 0}
+#lb{display:none;position:fixed;inset:0;background:#000d;z-index:100;place-items:center;padding:20px;cursor:zoom-out}
+#lb.on{display:grid}
+#lb img{max-width:100%;max-height:85vh;border-radius:8px;display:block;margin:auto}
+#lb p{color:#ddd;text-align:center;margin-top:12px;font-size:14px}
+.nitem,.gitem{background:#101114;border:1px solid #332b1d;border-radius:10px;padding:16px;margin-bottom:14px}
+.prev.wide{aspect-ratio:16/10;max-width:300px}
+.ahint{color:#8a7a52;font-size:12px;line-height:1.6;margin:-6px 0 14px}
+
+/* Nilai, harga, untung / rugi */
+.vtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:1000px;margin:0 auto}
+.vt{background:var(--panel);border:1px solid #332b1d;border-radius:12px;padding:22px;text-align:center}
+.vt span{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;margin-bottom:10px}
+.vt b{font-size:22px;color:var(--gold)}
+.gain{color:#4cc38a!important}
+.loss{color:#ef6b63!important}
+.even{color:var(--gold)}
+.formula{text-align:center;color:#8a7a52;font-size:13px;margin:18px 0 30px;line-height:1.7}
+.vhist,.calc{max-width:760px;margin:0 auto 28px;background:var(--panel);border:1px solid #332b1d;border-radius:12px;padding:24px}
+.vhist h3,.calc h3{color:var(--gold);margin-bottom:14px;font-size:17px}
+.spark{width:100%;height:80px;margin-bottom:14px}
+.vhist table{width:100%;border-collapse:collapse;font-size:13px}
+.vhist th{color:var(--muted);text-align:left;font-weight:normal;letter-spacing:1px;font-size:11px}
+.vhist td,.vhist th{padding:9px 6px;border-bottom:1px solid #26221a}
+.hint{color:#8a8a8a;font-size:13px;line-height:1.6;margin-bottom:12px}
+.crow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.crow label{display:block;color:var(--muted);font-size:12px}
+.crow input{display:block;width:100%;margin-top:6px;padding:12px;background:#17181b;border:1px solid #514124;border-radius:6px;color:#fff;font-size:14px}
+.vrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #26221a;font-size:14px}
+.vrow span{color:var(--muted)}
+.vrow.tot{border:0;font-size:16px;padding-top:14px}
+.vrow.tot b{font-size:18px}
+
+/* Alur rilis: Sistem K dulu, Energy Star menyusul */
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;max-width:900px;margin:0 auto}
+.step{background:var(--panel);border:1px solid #332b1d;border-radius:12px;padding:28px;text-align:center}
+.step.now{border-color:var(--gold);box-shadow:0 0 30px #d7b45b22}
+.step small{color:var(--gold);letter-spacing:2px;font-size:11px}
+.step h3{margin:12px 0 8px}
+.step p{color:#aaa;font-size:14px;line-height:1.7}
+.step .ic{font-size:34px;color:var(--gold)}
+.arrow{align-self:center;color:var(--gold);font-size:30px}
+
+/* Akses & saluran */
+.access{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.chtitle{text-align:center;color:var(--muted);font-size:13px;letter-spacing:2px;margin:26px 0 14px}
+.chans{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.chan{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid #332b1d;border-radius:10px;padding:14px 22px;color:#fff;text-decoration:none;font-size:14px;transition:.2s}
+.chan:hover{border-color:var(--gold);transform:translateY(-3px)}
+.chan i{font-style:normal;font-size:22px;color:var(--gold)}
+.msg{text-align:center;color:var(--muted);font-size:14px}
+.note{max-width:760px;margin:0 auto;text-align:center;color:#777;font-size:12px;line-height:1.7}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+footer{text-align:center;padding:35px 15px;border-top:1px solid #382d1b;color:#888;font-size:14px;line-height:1.6}
+footer strong{color:var(--gold)}
+@media(max-width:760px){.spot{grid-template-columns:1fr;padding:25px}.pstage{grid-template-columns:1fr}.pmedia{min-height:240px}.pinfo{padding:24px}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+@media(max-width:650px){header{flex-direction:column;gap:15px}nav{justify-content:center;gap:13px}.hero{padding:65px 6%}.sec{padding:50px 5%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo" onclick="showPage('home')">SISTEM K</div>
+ <nav id="nav">
+  <button data-p="home" onclick="showPage('home')">Beranda</button>
+  <button data-p="news" onclick="showPage('news')">Berita</button>
+  <button data-p="stage" class="star" onclick="showPage('stage')">★ Produk Perdana</button>
+  <button data-p="gallery" onclick="showPage('gallery')">Galeri</button>
+  <button data-p="launch" onclick="showPage('launch')">Launching</button>
+ </nav>
+</header>
+
+<!-- BERANDA -->
+<div id="home" class="page active">
+ <div class="hero">
+  <small>OFFICIAL INFORMATION & NEWS</small>
+  <h1>SISTEM K</h1>
+  <h2>Innovation Begins Here</h2>
+  <p>Selamat datang di pusat informasi resmi Sistem K. Temukan berita, perkembangan, dan produk perdana yang dirilis pertama kali di sini.</p>
+  <button class="btn" onclick="showPage('stage')">LIHAT PRODUK PERDANA</button>
+  <button class="btn ghost" onclick="showPage('news')">BACA BERITA</button>
+ </div>
+ <div class="sec">
+  <div class="heading"><small>SPOTLIGHT</small><h2>Produk Perdana Sistem K</h2><p>Satu produk di setiap rilis.</p></div>
+  <div id="spot"></div>
+ </div>
+ <div class="sec" style="padding-top:0">
+  <div class="heading"><small>WHAT'S NEW</small><h2>Informasi Terbaru</h2><p>Ikuti perkembangan Sistem K.</p></div>
+  <div id="latest" class="grid"></div>
+ </div>
+</div>
+
+<!-- BERITA -->
+<div id="news" class="page"><div class="sec">
+ <div class="heading"><small>NEWS CENTER</small><h2>Berita & Informasi</h2><p>Informasi dan pengumuman Sistem K.</p></div>
+ <input class="search" id="newsSearch" placeholder="Cari berita..." oninput="renderNews()">
+ <div id="newsList" class="grid"></div>
+</div></div>
+
+<!-- PANGGUNG PRODUK PERDANA -->
+<div id="stage" class="page"></div>
+
+<!-- GALERI -->
+<div id="gallery" class="page"><div class="sec">
+ <div class="heading"><small>MEDIA CENTER</small><h2>Galeri Sistem K</h2><p>Dokumentasi dan media informasi.</p></div>
+ <div id="galList" class="grid"></div>
+</div></div>
+
+<!-- LAUNCHING -->
+<div id="launch" class="page"><div class="sec">
+ <div class="heading"><small>COMING SOON</small><h2>Product Launch</h2></div>
+ <div class="event">
+  <div style="font-size:45px;color:#d7b45b">★</div>
+  <h2>THE NEXT CHAPTER</h2>
+  <p>Produk perdana dirilis lebih dulu di Sistem K, lalu menyusul di Energy Star.</p>
+  <div id="launchCd"></div>
+  <button class="btn" onclick="showPage('stage')">LIHAT PRODUK PERDANA</button>
+ </div>
+</div></div>
+
+<!-- ADMIN -->
+<div id="admin" class="page"></div>
+
+<!-- DETAIL BERITA -->
+<div id="detail" class="page"><div class="sec">
+ <button class="read" onclick="showPage('news')">← Kembali</button>
+ <article id="article"></article>
+</div></div>
+
+<div id="lb" onclick="closeLb()"></div>
+
+<footer>
+ <strong>SISTEM K</strong><br>
+ Official Information & News<br>
+ Innovation Begins Here.<br><br>
+ © 2026 SISTEM K. All Rights Reserved.<br>
+ <a href="#admin" onclick="openAdmin();return false" style="color:#4a4a4a;font-size:11px;text-decoration:none">Admin</a>
+</footer>
+
+<script src="settings.js"></script>
+<script>
+/* ================= PENGATURAN BAWAAN =================
+   Semua ini bisa diubah lewat PANEL ADMIN: buka alamat situs + #admin
+   (atau klik "Admin" kecil di bawah halaman). Nilai di bawah hanya nilai awal. */
+
+// Status rilis saat ini: "soon" (segera hadir) | "live" (sedang rilis) | "soldout" (terjual habis)
+let RELEASE_STATUS = "soon";
+const STATUS_LABEL = {soon:"Segera Hadir", live:"Rilis Sekarang", soldout:"Terjual Habis"};
+
+// Tanggal peluncuran, contoh: "2027-01-15T09:00:00+07:00". null = "akan diumumkan".
+let LAUNCH_DATE = null;
+
+// PRODUK PERDANA yang dirilis di SISTEM K (satu produk per rilis). Ganti isinya sesuai produk.
+let PRODUCT = {
+ name: "Produk Perdana",                       // ganti dengan nama produk
+ icon: "★",
+ tagline: "Rilis perdana eksklusif di Sistem K",
+ desc: "Tulis penjelasan singkat produk di sini: apa produknya, untuk siapa, dan apa yang membuatnya istimewa.",
+ image: null,                                   // FOTO UTAMA produk (satu foto), contoh: "img/produk.jpg" (null = tampil bintang)
+ highlights: [                                  // keunggulan produk (boleh 3-5)
+  {icon:"✦", title:"Keunggulan 1", text:"Tulis keunggulan produk di sini."},
+  {icon:"◇", title:"Keunggulan 2", text:"Tulis keunggulan produk di sini."},
+  {icon:"◈", title:"Keunggulan 3", text:"Tulis keunggulan produk di sini."}
+ ],
+};
+
+// NILAI & HARGA produk. Dirilis dan dihitung di SISTEM K. Yang null tampil "Akan diumumkan".
+let VALUE = {
+ currency: "Rp",
+ releasePrice: null,   // HARGA RILIS, contoh: 1000000
+ currentValue: null,   // NILAI SAAT INI (perbarui kapan saja), contoh: 1150000
+ feePercent: 0,        // biaya (%) yang dikenakan pada nilai saat dijual/dicairkan
+ feeFlat: 0,           // biaya tetap (angka rupiah)
+ history: [            // RIWAYAT nilai, tambah satu baris tiap ada perubahan
+  // {date:"2027-01-15", value:1000000, note:"Harga rilis"},
+  // {date:"2027-02-01", value:1150000, note:"Pembaruan nilai"}
+ ]
+};
+
+// TAHAP BERIKUTNYA: Energy Star (menyusul setelah rilis perdana di Sistem K). Yang null tidak ditampilkan.
+let ENERGY_STAR = {
+ loginUrl: null,     // contoh: "https://domain-anda.com/login"
+ registerUrl: null,  // contoh: "https://domain-anda.com/register"
+ appUrl: null        // contoh: link web app / Play Store / App Store
+};
+
+// SALURAN RESMI SISTEM K (isi manual nanti). Yang url-nya null tidak ditampilkan.
+let CHANNELS = [
+ {label:"WhatsApp", icon:"💬", url:null},  // contoh: "https://wa.me/628xxxxxxxxxx"
+ {label:"Telegram", icon:"✈",  url:null},  // contoh: "https://t.me/namaakun"
+ {label:"Email",    icon:"✉",  url:null}   // contoh: "mailto:info@domain-anda.com"
+];
+
+// BERITA. Dikelola lewat PANEL ADMIN (bagian "Berita"). Berita terbaru tampil paling atas.
+let NEWS = [
+ {title:"Selamat Datang di Sistem K",category:"Pengumuman",desc:"Kenali pusat informasi resmi Sistem K.",body:"Selamat datang di platform informasi resmi Sistem K. Platform ini hadir untuk menyampaikan berita, perkembangan, dan informasi produk kepada masyarakat."},
+ {title:"Produk Perdana Segera Hadir",category:"Produk",desc:"Panggung produk perdana Sistem K kini tersedia.",body:"Sistem K menyiapkan panggung khusus untuk produk perdana. Produk ini dirilis lebih dulu di Sistem K. Detail, tampilan, dan jadwal resmi akan diperbarui di platform ini."},
+ {title:"Energy Star Menyusul",category:"Launching",desc:"Tahap berikutnya setelah rilis perdana di Sistem K.",body:"Setelah rilis perdana di Sistem K, produk akan menyusul hadir di Energy Star. Informasi akses akan diumumkan melalui platform resmi ini."},
+ {title:"Persiapan Peluncuran Produk",category:"Launching",desc:"Ikuti perkembangan persiapan peluncuran.",body:"Sistem K mempersiapkan informasi peluncuran produk. Jadwal resmi akan diumumkan melalui platform ini."}
+];
+
+// GALERI. Dikelola lewat PANEL ADMIN (bagian "Galeri"). Contoh isi: {type:"image", src:"img/foto1.jpg", title:"Judul", caption:"Keterangan"}
+// type: "image" (foto) atau "video" (link YouTube atau file .mp4)
+let GALLERY = [];
+
+/* ================= PENGATURAN AKTIF (bawaan + settings.js + panel admin) ================= */
+const DEFAULTS=JSON.parse(JSON.stringify({status:RELEASE_STATUS,launch:LAUNCH_DATE,product:PRODUCT,value:VALUE,energy:ENERGY_STAR,channels:CHANNELS,news:NEWS,gallery:GALLERY}));
+function loadSettings(){
+ try{const t=localStorage.getItem('sk_settings');if(t)return JSON.parse(t)}catch(e){}
+ return window.SK_SETTINGS||{};
+}
+function applySettings(s){
+ s=s||{};
+ const d=JSON.parse(JSON.stringify(DEFAULTS));
+ RELEASE_STATUS=STATUS_LABEL[s.status]?s.status:d.status;
+ LAUNCH_DATE=s.launch!==undefined?s.launch:d.launch;
+ PRODUCT=Object.assign(d.product,s.product||{});
+ VALUE=Object.assign(d.value,s.value||{});
+ ENERGY_STAR=Object.assign(d.energy,s.energy||{});
+ CHANNELS=Array.isArray(s.channels)?s.channels:d.channels;
+ NEWS=(Array.isArray(s.news)?s.news:d.news).filter(n=>n&&n.title);
+ NEWS.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ GALLERY=(Array.isArray(s.gallery)?s.gallery:d.gallery).filter(g=>g&&g.src);
+}
+
+/* ================= UTIL & NAVIGASI ================= */
+const $=id=>document.getElementById(id);
+function showPage(id,keepHash){
+ const el=$(id)||$('home');
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ el.classList.add('active');
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===el.id));
+ if(!keepHash){try{history.replaceState(null,'','#'+el.id)}catch(e){}}
+ window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(observeReveal,50);
+}
+
+/* ================= BERITA ================= */
+function fmtDate(d){
+ if(!d)return '';
+ const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('id-ID',{dateStyle:'long'});
+}
+function newsCard(n,i){
+ const dt=fmtDate(n.date);
+ return `<div class="card"><div class="visual">${n.image?`<img src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy">`:'✦'}</div><div class="content"><small>${esc(n.category||'Informasi')}</small>${dt?`<div class="cmeta">${dt}</div>`:''}<h3>${esc(n.title)}</h3><p>${esc(n.desc||'')}</p><button class="read" onclick="openArticle(${i})">Baca selengkapnya →</button></div></div>`;
+}
+function renderNews(){
+ const L=$('newsList');if(!L)return;
+ const q=($('newsSearch')?.value||'').toLowerCase();
+ const items=NEWS.map((n,i)=>({n,i})).filter(x=>((x.n.title||'')+(x.n.desc||'')+(x.n.category||'')).toLowerCase().includes(q));
+ L.innerHTML=items.map(x=>newsCard(x.n,x.i)).join('')||`<p class="empty">${NEWS.length?'Tidak ada hasil.':'Belum ada berita.'}</p>`;
+}
+function renderLatest(){
+ const L=$('latest');if(!L)return;
+ L.innerHTML=NEWS.slice(0,3).map(newsCard).join('')||'<p class="empty">Belum ada berita.</p>';
+}
+function openArticle(i){
+ const n=NEWS[i];if(!n)return;
+ const dt=fmtDate(n.date);
+ const paras=String(n.body||n.desc||'').split(/\n+/).filter(p=>p.trim()).map(p=>`<p>${esc(p)}</p>`).join('');
+ $('article').innerHTML=`<small style="color:#d7b45b">${esc(n.category||'Informasi')}</small>${dt?`<div class="cmeta">${dt}</div>`:''}<h2>${esc(n.title)}</h2>${n.image?`<img class="cover" src="${esc(n.image)}" alt="${esc(n.title)}">`:''}${paras}`;
+ showPage('detail');
+}
+
+/* ================= GALERI ================= */
+function ytId(u){
+ const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
+ return m?m[1]:null;
+}
+function renderGallery(){
+ const L=$('galList');if(!L)return;
+ L.innerHTML=GALLERY.length?GALLERY.map((g,i)=>{
+  let media;
+  if(g.type==='video'){
+   const y=ytId(g.src);
+   media=y?`<div class="gmedia vid"><iframe src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(g.title)}" loading="lazy" allowfullscreen></iframe></div>`
+         :`<div class="gmedia vid"><video src="${esc(g.src)}" controls preload="metadata" playsinline></video></div>`;
+  }else{
+   media=`<div class="gmedia" onclick="openLb(${i})"><img src="${esc(g.src)}" alt="${esc(g.title)}" loading="lazy"></div>`;
+  }
+  return `<div class="card gcard">${media}${(g.title||g.caption)?`<div class="content">${g.title?`<h3>${esc(g.title)}</h3>`:''}${g.caption?`<p>${esc(g.caption)}</p>`:''}</div>`:''}</div>`;
+ }).join(''):'<p class="empty">Galeri akan segera diisi.</p>';
+}
+function openLb(i){
+ const g=GALLERY[i];if(!g)return;
+ const cap=g.caption||g.title;
+ $('lb').innerHTML=`<div><img src="${esc(g.src)}" alt="${esc(g.title)}">${cap?`<p>${esc(cap)}</p>`:''}</div>`;
+ $('lb').classList.add('on');
+}
+function closeLb(){$('lb').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+/* ================= COUNTDOWN ================= */
+function countdownHTML(){
+ if(RELEASE_STATUS==='soldout') return '<p class="cdnote">Rilis ini sudah terjual habis. Nantikan rilis berikutnya.</p>';
+ if(RELEASE_STATUS==='live') return '';
+ if(!LAUNCH_DATE) return '<p class="cdnote">Tanggal peluncuran akan diumumkan.</p>';
+ return '<div class="cd"><div><b data-u="d">--</b><span>HARI</span></div><div><b data-u="h">--</b><span>JAM</span></div><div><b data-u="m">--</b><span>MENIT</span></div><div><b data-u="s">--</b><span>DETIK</span></div></div>';
+}
+function tick(){
+ if(!LAUNCH_DATE) return;
+ const diff=Math.max(0,new Date(LAUNCH_DATE)-new Date())/1000;
+ const v={d:Math.floor(diff/86400),h:Math.floor(diff%86400/3600),m:Math.floor(diff%3600/60),s:Math.floor(diff%60)};
+ document.querySelectorAll('.cd b').forEach(b=>b.textContent=String(v[b.dataset.u]).padStart(2,'0'));
+}
+
+/* ================= SPOTLIGHT BERANDA ================= */
+function renderSpot(){
+ const P=PRODUCT;
+ $('spot').innerHTML=`<div class="spot reveal"><div><small>${STATUS_LABEL[RELEASE_STATUS].toUpperCase()} · DI SISTEM K</small><h2>${P.name}</h2><p>${P.tagline}. ${P.desc}</p>${VALUE.releasePrice!=null?`<p style="color:var(--gold);margin-top:10px">Harga rilis: ${fmt(VALUE.releasePrice)}</p>`:''}<button class="btn" onclick="showPage('stage')">MASUK KE PANGGUNG</button></div><div class="art">${P.image?`<img src="${P.image}" alt="${P.name}" style="max-width:100%;border-radius:12px">`:`<div class="bigstar">${P.icon}</div>`}</div></div>`;
+}
+
+/* ================= PANEL ADMIN (pengaturan lewat website) ================= */
+let adminImg=null;
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function ssSet(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function pinHash(p){let h=5381;const t='sk|'+p;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return String(h>>>0)}
+function toast(m){
+ const o=document.querySelector('.toast');if(o)o.remove();
+ const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);
+ setTimeout(()=>t.remove(),4200);
+}
+function rerender(){
+ renderSpot();renderStage();renderNews();renderLatest();renderGallery();$('launchCd').innerHTML=countdownHTML();calcUI();tick();
+ setTimeout(observeReveal,50);
+}
+function openAdmin(keepHash){
+ showPage('admin',keepHash);
+ if(ssGet('sk_admin')==='1')renderAdmin();else renderGate();
+}
+function renderGate(){
+ const has=!!lsGet('sk_pin');
+ $('admin').innerHTML=`<div class="sec"><div class="heading"><small>PANEL ADMIN</small><h2>${has?'Masukkan PIN':'Buat PIN Admin'}</h2><p>${has?'Khusus pengelola situs.':'PIN dipakai untuk membuka panel ini di browser ini (minimal 4 karakter).'}</p></div><form class="adm gate" onsubmit="gateSubmit(event,${has})"><input id="gPin" type="password" placeholder="PIN" autocomplete="off" required minlength="4"><button class="btn" type="submit">${has?'MASUK':'SIMPAN PIN'}</button><div class="msg" id="gMsg"></div></form></div>`;
+}
+function gateSubmit(e,has){
+ e.preventDefault();
+ const p=$('gPin').value;
+ if(has){
+  if(pinHash(p)===lsGet('sk_pin')){ssSet('sk_admin','1');renderAdmin()}else $('gMsg').textContent='PIN salah.';
+ }else{
+  if(p.length<4){$('gMsg').textContent='PIN minimal 4 karakter.';return}
+  lsSet('sk_pin',pinHash(p));ssSet('sk_admin','1');renderAdmin();
+ }
+}
+function logoutAdmin(){try{sessionStorage.removeItem('sk_admin')}catch(e){}showPage('home')}
+
+function hlRow(h){h=h||{};return `<div class="arow hl"><input class="hl-i" value="${esc(h.icon)}" maxlength="4" placeholder="✦"><input class="hl-ti" value="${esc(h.title)}" placeholder="Judul keunggulan"><input class="hl-tx" value="${esc(h.text)}" placeholder="Penjelasan singkat"><button type="button" class="xbtn" onclick="this.parentNode.remove()">✕</button></div>`}
+function hRow(h){h=h||{};return `<div class="arow hrow hh"><input class="h-d" type="date" value="${esc(h.date)}"><input class="h-v" type="number" step="any" placeholder="Nilai" value="${h.value!=null?esc(h.value):''}"><input class="h-n" value="${esc(h.note)}" placeholder="Catatan"><button type="button" class="xbtn" onclick="this.parentNode.remove()">✕</button></div>`}
+function addHl(){const l=$('hlList');if(l.children.length>=5){toast('Maksimal 5 keunggulan');return}l.insertAdjacentHTML('beforeend',hlRow())}
+function addH(){$('hList').insertAdjacentHTML('beforeend',hRow({date:new Date().toISOString().slice(0,10)}))}
+function previewImg(){$('aPrev').innerHTML=adminImg?`<img src="${esc(adminImg)}" alt="Foto produk">`:'Belum ada foto'}
+function pickImage(inp){
+ const f=inp.files[0];if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{
+  const im=new Image();
+  im.onload=()=>{
+   const sc=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');
+   c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   adminImg=c.toDataURL('image/jpeg',0.85);$('aImage').value='';previewImg();
+  };
+  im.onerror=()=>toast('Foto tidak bisa dibaca');
+  im.src=rd.result;
+ };
+ rd.readAsDataURL(f);
+}
+function clearImage(){adminImg=null;$('aImage').value='';previewImg()}
+
+function safeUrl(u){u=(u||'').trim();if(!u)return null;if(/^(javascript|vbscript|data):/i.test(u))return null;return u}
+function shrink(file,max,q,cb){
+ const rd=new FileReader();
+ rd.onload=()=>{
+  const im=new Image();
+  im.onload=()=>{
+   const sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');
+   c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   cb(c.toDataURL('image/jpeg',q));
+  };
+  im.onerror=()=>toast('Foto tidak bisa dibaca');
+  im.src=rd.result;
+ };
+ rd.readAsDataURL(file);
+}
+function itemOf(x){return x.closest('.nitem,.gitem')}
+function itemSrc(el){return el._img||el.querySelector('.i-u').value.trim()}
+function itemPrev(el){
+ const p=el.querySelector('.prev'),u=itemSrc(el),t=el.querySelector('.g-t');
+ if(t&&t.value==='video')p.textContent=u?'Video: pratinjau tampil di situs':'Belum ada link video';
+ else p.innerHTML=u?`<img src="${esc(u)}" alt="">`:'Belum ada foto';
+}
+function itemUrl(inp){const el=itemOf(inp);el._img=null;itemPrev(el)}
+function pickItemImg(inp){
+ const f=inp.files[0],el=itemOf(inp);if(!f)return;
+ shrink(f,900,0.78,d=>{el._img=d;el.querySelector('.i-u').value='';itemPrev(el);inp.value=''});
+}
+function nRow(n){
+ n=n||{};
+ return `<div class="nitem"><div class="g2"><label>Kategori<input class="n-c" value="${esc(n.category)}" placeholder="Pengumuman"></label><label>Tanggal<input class="n-d" type="date" value="${esc(n.date)}"></label></div><label>Judul<input class="n-t" value="${esc(n.title)}" placeholder="Judul berita"></label><label>Ringkasan (tampil di kartu)<input class="n-s" value="${esc(n.desc)}" placeholder="Satu kalimat singkat"></label><label>Isi berita (pisahkan paragraf dengan baris kosong)<textarea class="n-b">${esc(n.body)}</textarea></label><div class="prev wide"></div><label>Unggah foto (opsional)<input type="file" accept="image/*" onchange="pickItemImg(this)"></label><label>atau link foto<input class="i-u" value="${esc(n.image&&String(n.image).indexOf('data:')!==0?n.image:'')}" placeholder="https://... atau img/berita.jpg" oninput="itemUrl(this)"></label><button type="button" class="xbtn" style="padding:8px 14px" onclick="this.closest('.nitem').remove()">✕ Hapus berita ini</button></div>`;
+}
+function gRow(g){
+ g=g||{};
+ return `<div class="gitem"><div class="g2"><label>Jenis<select class="g-t" onchange="itemPrev(itemOf(this))"><option value="image">Foto</option><option value="video"${g.type==='video'?' selected':''}>Video (link)</option></select></label><label>Judul<input class="g-n" value="${esc(g.title)}" placeholder="Judul"></label></div><label>Keterangan<input class="g-c" value="${esc(g.caption)}" placeholder="Keterangan singkat (opsional)"></label><div class="prev wide"></div><label>Unggah foto (khusus jenis Foto)<input type="file" accept="image/*" onchange="pickItemImg(this)"></label><label>Link foto atau video<input class="i-u" value="${esc(g.src&&String(g.src).indexOf('data:')!==0?g.src:'')}" placeholder="https://... (video: link YouTube atau file .mp4)" oninput="itemUrl(this)"></label><button type="button" class="xbtn" style="padding:8px 14px" onclick="this.closest('.gitem').remove()">✕ Hapus item ini</button></div>`;
+}
+function addN(){
+ $('nList').insertAdjacentHTML('afterbegin',nRow({date:new Date().toISOString().slice(0,10)}));
+ const el=$('nList').firstElementChild;el._img=null;itemPrev(el);
+}
+function addG(){
+ $('gList').insertAdjacentHTML('afterbegin',gRow());
+ const el=$('gList').firstElementChild;el._img=null;itemPrev(el);
+}
+function initItems(){
+ document.querySelectorAll('#nList .nitem').forEach((el,i)=>{const im=(NEWS[i]||{}).image;el._img=(im&&String(im).indexOf('data:')===0)?im:null;itemPrev(el)});
+ document.querySelectorAll('#gList .gitem').forEach((el,i)=>{const im=(GALLERY[i]||{}).src;el._img=(im&&String(im).indexOf('data:')===0)?im:null;itemPrev(el)});
+}
+
+function renderAdmin(){
+ const P=PRODUCT,V=VALUE,E=ENERGY_STAR;
+ const ch=n=>((CHANNELS.find(c=>c.label===n))||{}).url||'';
+ adminImg=P.image||null;
+ const opts=Object.keys(STATUS_LABEL).map(k=>`<option value="${k}"${k===RELEASE_STATUS?' selected':''}>${STATUS_LABEL[k]}</option>`).join('');
+ $('admin').innerHTML=`<div class="sec"><div class="heading"><small>PANEL ADMIN</small><h2>Pengaturan Situs</h2><p>Ubah isi situs di sini tanpa menyentuh kode.</p></div>
+ <div class="ainfo"><b>Cara kerja:</b> tombol <b>SIMPAN</b> langsung mengubah tampilan di browser ini. Supaya pengunjung lain ikut melihat perubahannya, klik <b>UNDUH settings.js</b> lalu unggah file itu ke tempat yang sama dengan file situs (sebelah <code>index.html</code>).</div>
+ <div class="adm">
+  <div class="acard"><h3>1. Status & Jadwal Rilis</h3><div class="g2">
+   <label>Status rilis<select id="aStatus">${opts}</select></label>
+   <label>Tanggal & jam peluncuran (WIB)<input id="aLaunch" type="datetime-local" value="${esc(LAUNCH_DATE?String(LAUNCH_DATE).slice(0,16):'')}"></label>
+  </div></div>
+
+  <div class="acard"><h3>2. Produk Perdana</h3>
+   <label>Nama produk<input id="aName" value="${esc(P.name)}"></label>
+   <label>Tagline<input id="aTag" value="${esc(P.tagline)}"></label>
+   <label>Deskripsi<textarea id="aDesc">${esc(P.desc)}</textarea></label>
+   <h4>FOTO UTAMA (SATU FOTO)</h4>
+   <div class="prev" id="aPrev"></div>
+   <label>Unggah foto dari perangkat<input type="file" accept="image/*" onchange="pickImage(this)"></label>
+   <label>atau tempel link / path foto<input id="aImage" value="${esc(P.image&&String(P.image).indexOf('data:')!==0?P.image:'')}" placeholder="https://... atau img/produk.jpg" oninput="adminImg=this.value.trim()||null;previewImg()"></label>
+   <button type="button" class="sbtn" onclick="clearImage()">Hapus foto</button>
+   <h4>KEUNGGULAN (MAKS. 5)</h4>
+   <div id="hlList">${(P.highlights||[]).map(hlRow).join('')}</div>
+   <button type="button" class="sbtn" onclick="addHl()">+ Tambah keunggulan</button>
+  </div>
+
+  <div class="acard"><h3>3. Harga & Nilai</h3><div class="g2">
+   <label>Mata uang / simbol<input id="aCurr" value="${esc(V.currency)}"></label>
+   <label>Harga rilis<input id="aRel" type="number" step="any" value="${V.releasePrice!=null?esc(V.releasePrice):''}"></label>
+   <label>Nilai saat ini<input id="aCur" type="number" step="any" value="${V.currentValue!=null?esc(V.currentValue):''}"></label>
+   <label>Biaya (%)<input id="aFeeP" type="number" step="any" value="${esc(V.feePercent)}"></label>
+   <label>Biaya tetap<input id="aFeeF" type="number" step="any" value="${esc(V.feeFlat)}"></label>
+  </div>
+   <h4>RIWAYAT NILAI</h4>
+   <div id="hList">${(V.history||[]).map(hRow).join('')}</div>
+   <button type="button" class="sbtn" onclick="addH()">+ Tambah riwayat</button>
+  </div>
+
+  <div class="acard"><h3>4. Berita</h3>
+   <p class="ahint">Berita terbaru (tanggal paling baru) tampil paling atas. Judul wajib diisi; berita tanpa judul tidak disimpan.</p>
+   <button type="button" class="sbtn" style="margin:0 0 14px" onclick="addN()">+ Tambah berita</button>
+   <div id="nList">${NEWS.map(nRow).join('')}</div>
+  </div>
+
+  <div class="acard"><h3>5. Galeri</h3>
+   <p class="ahint">Foto bisa diunggah dari perangkat atau ditempel linknya. Video lewat link (YouTube atau file .mp4). Foto yang diunggah ikut menambah ukuran settings.js, jadi untuk banyak foto lebih hemat memakai link atau file di folder situs.</p>
+   <button type="button" class="sbtn" style="margin:0 0 14px" onclick="addG()">+ Tambah foto / video</button>
+   <div id="gList">${GALLERY.map(gRow).join('')}</div>
+  </div>
+
+  <div class="acard"><h3>6. Energy Star (tahap berikutnya)</h3>
+   <label>Link login<input id="aLogin" value="${esc(E.loginUrl)}" placeholder="https://..."></label>
+   <label>Link daftar akun<input id="aReg" value="${esc(E.registerUrl)}" placeholder="https://..."></label>
+   <label>Link aplikasi / unduh<input id="aApp" value="${esc(E.appUrl)}" placeholder="https://..."></label>
+  </div>
+
+  <div class="acard"><h3>7. Saluran Resmi Sistem K</h3>
+   <label>WhatsApp (nomor atau link)<input id="aWa" value="${esc(ch('WhatsApp'))}" placeholder="0812xxxxxxx atau https://wa.me/..."></label>
+   <label>Telegram (@nama atau link)<input id="aTg" value="${esc(ch('Telegram'))}" placeholder="@namaakun"></label>
+   <label>Email<input id="aMail" value="${esc(String(ch('Email')).replace(/^mailto:/i,''))}" placeholder="info@domain.com"></label>
+  </div>
+
+  <div class="acard"><h3>8. Keamanan Panel</h3>
+   <label>Ganti PIN (kosongkan jika tidak diubah)<input id="aPin" type="password" autocomplete="new-password" placeholder="PIN baru, minimal 4 karakter"></label>
+  </div>
+ </div></div>
+ <div class="sbar">
+  <button class="btn" onclick="saveAdmin()">SIMPAN</button>
+  <button class="btn ghost" onclick="downloadSettings()">UNDUH settings.js</button>
+  <label class="btn ghost" style="cursor:pointer">IMPOR<input type="file" accept=".js,.json,text/javascript,application/json" style="display:none" onchange="importSettings(this)"></label>
+  <button class="btn ghost" onclick="showPage('stage')">LIHAT SITUS</button>
+  <button class="btn ghost" onclick="resetAdmin()">RESET</button>
+  <button class="btn ghost" onclick="logoutAdmin()">KELUAR</button>
+ </div>`;
+ previewImg();initItems();
+}
+
+function normUrl(v,st){
+ v=(v||'').trim();if(!v)return null;
+ if(/^(https?:\/\/|mailto:)/i.test(v))return v;
+ if(/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(v))return 'https://'+v;
+ st.bad++;return null;
+}
+function normWa(v,st){
+ v=(v||'').trim();if(!v)return null;
+ if(/^https?:\/\//i.test(v))return v;
+ const d=v.replace(/\D/g,'');if(!d){st.bad++;return null}
+ return 'https://wa.me/'+(d.charAt(0)==='0'?'62'+d.slice(1):d);
+}
+function normTg(v,st){
+ v=(v||'').trim();if(!v)return null;
+ if(/^https?:\/\//i.test(v))return v;
+ const u=v.replace(/^@/,'');if(!/^[\w]{3,}$/.test(u)){st.bad++;return null}
+ return 'https://t.me/'+u;
+}
+function normMail(v,st){
+ v=(v||'').trim();if(!v)return null;
+ const m=v.replace(/^mailto:/i,'');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){st.bad++;return null}
+ return 'mailto:'+m;
+}
+function safeImg(u){u=(u||'').trim();if(!u)return null;if(/^(javascript|vbscript):/i.test(u)||/^data:(?!image\/)/i.test(u))return null;return u}
+function numOrNull(id){const x=$(id).value;return x===''?null:Number(x)}
+
+function collectSettings(){
+ const st={bad:0}, v=id=>$(id).value.trim();
+ const hl=Array.prototype.map.call(document.querySelectorAll('#hlList .hl'),r=>({icon:r.querySelector('.hl-i').value.trim()||'✦',title:r.querySelector('.hl-ti').value.trim(),text:r.querySelector('.hl-tx').value.trim()})).filter(h=>h.title||h.text);
+ const hist=Array.prototype.map.call(document.querySelectorAll('#hList .hh'),r=>({date:r.querySelector('.h-d').value,raw:r.querySelector('.h-v').value,note:r.querySelector('.h-n').value.trim()})).filter(h=>h.date&&h.raw!=='').map(h=>({date:h.date,value:Number(h.raw),note:h.note})).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+ const nws=Array.prototype.map.call(document.querySelectorAll('#nList .nitem'),el=>({category:el.querySelector('.n-c').value.trim()||'Informasi',date:el.querySelector('.n-d').value,title:el.querySelector('.n-t').value.trim(),desc:el.querySelector('.n-s').value.trim(),body:el.querySelector('.n-b').value.trim(),image:safeImg(itemSrc(el))})).filter(n=>n.title);
+ const gal=Array.prototype.map.call(document.querySelectorAll('#gList .gitem'),el=>{const t=el.querySelector('.g-t').value;return {type:t,title:el.querySelector('.g-n').value.trim(),caption:el.querySelector('.g-c').value.trim(),src:t==='video'?safeUrl(el.querySelector('.i-u').value):safeImg(itemSrc(el))}}).filter(g=>g.src);
+ const l=$('aLaunch').value;
+ const s={
+  status:$('aStatus').value,
+  launch:l?(l.length===16?l+':00+07:00':l):null,
+  product:{name:v('aName')||DEFAULTS.product.name,icon:PRODUCT.icon,tagline:v('aTag'),desc:v('aDesc'),image:safeImg(adminImg),highlights:hl},
+  value:{currency:v('aCurr')||'Rp',releasePrice:numOrNull('aRel'),currentValue:numOrNull('aCur'),feePercent:Number($('aFeeP').value)||0,feeFlat:Number($('aFeeF').value)||0,history:hist},
+  energy:{loginUrl:normUrl($('aLogin').value,st),registerUrl:normUrl($('aReg').value,st),appUrl:normUrl($('aApp').value,st)},
+  news:nws,
+  gallery:gal,
+  channels:[{label:'WhatsApp',icon:'💬',url:normWa($('aWa').value,st)},{label:'Telegram',icon:'✈',url:normTg($('aTg').value,st)},{label:'Email',icon:'✉',url:normMail($('aMail').value,st)}]
+ };
+ if(st.bad)toast(st.bad+' isian link tidak valid dan dikosongkan. Periksa lagi.');
+ return s;
+}
+function saveAdmin(silent){
+ const np=$('aPin').value;
+ if(np){if(np.length<4){toast('PIN minimal 4 karakter');return null}lsSet('sk_pin',pinHash(np));$('aPin').value=''}
+ const s=collectSettings();
+ if(!lsSet('sk_settings',JSON.stringify(s))){toast('Gagal menyimpan: penyimpanan browser penuh. Kurangi foto yang diunggah atau pakai link foto.');return null}
+ applySettings(s);rerender();
+ if(!silent)toast('Tersimpan di browser ini. Unduh settings.js agar pengunjung lain ikut melihat.');
+ return s;
+}
+function downloadSettings(){
+ const s=saveAdmin(true);if(!s)return;
+ const txt='/* Pengaturan SISTEM K. Letakkan di folder yang sama dengan index.html */\nwindow.SK_SETTINGS = '+JSON.stringify(s,null,2)+';\n';
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download='settings.js';
+ document.body.appendChild(a);a.click();a.remove();
+ toast('settings.js diunduh. Unggah bersama file situs Anda.');
+}
+function importSettings(inp){
+ const f=inp.files[0];if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{
+  try{
+   const t=String(rd.result),m=t.match(/SK_SETTINGS\s*=\s*([\s\S]*?);?\s*$/);
+   const o=JSON.parse(m?m[1]:t);
+   lsSet('sk_settings',JSON.stringify(o));applySettings(o);rerender();renderAdmin();toast('Pengaturan berhasil diimpor');
+  }catch(e){toast('File tidak valid')}
+ };
+ rd.readAsText(f);inp.value='';
+}
+function resetAdmin(){
+ if(!confirm('Hapus perubahan yang tersimpan di browser ini dan kembali ke pengaturan awal?'))return;
+ try{localStorage.removeItem('sk_settings')}catch(e){}
+ applySettings(window.SK_SETTINGS||{});rerender();renderAdmin();toast('Dikembalikan ke pengaturan awal');
+}
+
+/* ================= NILAI, HARGA, UNTUNG / RUGI ================= */
+// Rumus: Untung/Rugi = (Nilai saat ini - Biaya) - Harga rilis
+// Biaya  = Nilai saat ini x biaya% + biaya tetap
+function fmt(n){return VALUE.currency+' '+Math.round(n).toLocaleString('id-ID')}
+function calcPL(buy,val,feeP,feeF){
+ const fee=val*(feeP/100)+feeF, net=val-fee, pl=net-buy;
+ return {fee:fee, net:net, pl:pl, pct:buy>0?pl/buy*100:0};
+}
+function plClass(x){return x>0?'gain':x<0?'loss':'even'}
+function plLabel(x){return x>0?'UNTUNG':x<0?'RUGI':'IMPAS'}
+function plText(r){const sg=r.pl>0?'+':r.pl<0?'-':'';return sg+fmt(Math.abs(r.pl))+' ('+sg+Math.abs(r.pct).toFixed(2)+'%)'}
+
+function valueHTML(){
+ const V=VALUE, pend='Akan diumumkan';
+ const r=(V.releasePrice!=null&&V.currentValue!=null)?calcPL(V.releasePrice,V.currentValue,V.feePercent,V.feeFlat):null;
+ const tile=(l,v,c)=>`<div class="vt"><span>${l}</span><b class="${c||''}">${v}</b></div>`;
+ const tiles=tile('HARGA RILIS',V.releasePrice!=null?fmt(V.releasePrice):pend)
+  +tile('NILAI SAAT INI',V.currentValue!=null?fmt(V.currentValue):pend)
+  +tile(r?plLabel(r.pl):'UNTUNG / RUGI',r?plText(r):'-',r?plClass(r.pl):'');
+
+ const H=V.history||[];
+ let hist='';
+ if(H.length){
+  let spark='';
+  if(H.length>1){
+   const vals=H.map(h=>h.value), mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals), rg=(mx-mn)||1;
+   const pts=vals.map((v,i)=>((i/(vals.length-1))*300)+','+(70-((v-mn)/rg)*60)).join(' ');
+   spark=`<svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#d7b45b" stroke-width="2"/></svg>`;
+  }
+  const rows=H.map(h=>{
+   const d=V.releasePrice!=null?h.value-V.releasePrice:null;
+   const dc=d==null?'':(d>0?'gain':d<0?'loss':'even');
+   const dt=d==null?'-':((d>0?'+':d<0?'-':'')+fmt(Math.abs(d)));
+   return `<tr><td>${new Date(h.date).toLocaleDateString('id-ID',{dateStyle:'long'})}</td><td>${fmt(h.value)}</td><td class="${dc}">${dt}</td><td>${h.note||''}</td></tr>`;
+  }).join('');
+  hist=`<div class="vhist reveal"><h3>Riwayat Nilai</h3>${spark}<table><tr><th>TANGGAL</th><th>NILAI</th><th>SELISIH VS RILIS</th><th>CATATAN</th></tr>${rows}</table></div>`;
+ }
+
+ const calc=`<div class="calc reveal"><h3>Kalkulator Untung / Rugi</h3><p class="hint">Isi angka untuk mensimulasikan hasil. Nilai bisa naik maupun turun, jadi hasilnya bisa untung, impas, atau rugi.</p><div class="crow"><label>Harga beli / harga rilis<input id="cBuy" type="number" min="0" step="any" value="${V.releasePrice!=null?V.releasePrice:''}" oninput="calcUI()"></label><label>Nilai saat ini / harga jual<input id="cVal" type="number" min="0" step="any" value="${V.currentValue!=null?V.currentValue:''}" oninput="calcUI()"></label><label>Biaya (%)<input id="cFeeP" type="number" min="0" step="any" value="${V.feePercent}" oninput="calcUI()"></label><label>Biaya tetap<input id="cFeeF" type="number" min="0" step="any" value="${V.feeFlat}" oninput="calcUI()"></label></div><div id="cOut"></div></div>`;
+
+ return `<div class="sec" id="value" style="padding-top:0"><div class="heading"><small>NILAI & HASIL</small><h2>Harga, Untung & Rugi</h2><p>Harga rilis, nilai produk, dan perhitungan hasilnya diumumkan dan dihitung di Sistem K.</p></div><div class="vtiles reveal">${tiles}</div><p class="formula">Untung / Rugi = (Nilai saat ini - Biaya) - Harga rilis<br>Biaya = Nilai saat ini x Biaya% + Biaya tetap</p>${hist}${calc}</div>`;
+}
+function calcUI(){
+ const out=$('cOut'); if(!out) return;
+ const n=id=>parseFloat($(id).value);
+ const buy=n('cBuy'), val=n('cVal'), fp=n('cFeeP')||0, ff=n('cFeeF')||0;
+ if(!(buy>0)||isNaN(val)){out.innerHTML='<p class="hint">Isi harga beli dan nilai saat ini untuk melihat hasil.</p>';return}
+ const r=calcPL(buy,val,fp,ff), c=plClass(r.pl);
+ out.innerHTML=`<div class="vrow"><span>Modal (harga beli)</span><b>${fmt(buy)}</b></div><div class="vrow"><span>Nilai saat ini</span><b>${fmt(val)}</b></div><div class="vrow"><span>Biaya</span><b>- ${fmt(r.fee)}</b></div><div class="vrow"><span>Nilai bersih</span><b>${fmt(r.net)}</b></div><div class="vrow tot"><span>HASIL: ${plLabel(r.pl)}</span><b class="${c}">${plText(r)}</b></div>`;
+}
+
+/* ================= PANGGUNG PRODUK PERDANA ================= */
+function renderStage(){
+ const P=PRODUCT, sold=RELEASE_STATUS==='soldout';
+ const media=P.image?`<img src="${P.image}" alt="${P.name}">`:`<div style="text-align:center"><div class="bigstar">${P.icon}</div><div style="color:#8a7a52;font-size:12px;letter-spacing:2px;margin-top:12px">FOTO UTAMA PRODUK</div></div>`;
+ const tgl=LAUNCH_DATE?new Date(LAUNCH_DATE).toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'}):'Akan diumumkan';
+ const specs=[["Dirilis perdana di","Sistem K"],["Tahap berikutnya","Energy Star"],["Produk per rilis","1 produk"],["Harga rilis",VALUE.releasePrice!=null?fmt(VALUE.releasePrice):"Akan diumumkan"],["Tanggal peluncuran",tgl],["Ketersediaan","Terbatas per rilis"]];
+ $('stage').innerHTML=`
+ <div class="stagehero">
+  <div class="brand">SISTEM K PRESENTS</div>
+  <span class="tag">${STATUS_LABEL[RELEASE_STATUS].toUpperCase()}</span>
+  <h1>${P.name.toUpperCase()}</h1>
+  <div class="tagline">${P.tagline}</div>
+  ${countdownHTML()}
+  <div><a class="btn ghost" href="#" onclick="document.getElementById('flow').scrollIntoView({behavior:'smooth'});return false">ALUR RILIS ↓</a></div>
+ </div>
+
+ <div class="sec">
+  <div class="heading"><small>PRODUK RILIS INI</small><h2>Satu Produk, Satu Panggung</h2><p>Setiap rilis hanya menghadirkan satu produk.</p></div>
+  <div class="pstage reveal">
+   <div class="pmedia">${media}<span class="pchip${sold?' sold':''}">${STATUS_LABEL[RELEASE_STATUS].toUpperCase()}</span></div>
+   <div class="pinfo"><small>${P.tagline}</small><h3>${P.name}</h3><p>${P.desc}</p>
+    <ul class="plist">${P.highlights.map(f=>`<li><i>${f.icon}</i><div><b>${f.title}</b><span>${f.text}</span></div></li>`).join('')}</ul>
+   </div>
+  </div>
+ </div>
+
+ ${valueHTML()}
+
+ <div class="sec" style="padding-top:0">
+  <div class="heading"><small>INFORMASI</small><h2>Ringkasan</h2></div>
+  <div class="specs reveal">${specs.map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div>
+ </div>
+
+ <div class="sec" id="flow" style="padding-top:0">
+  <div class="heading"><small>ALUR RILIS</small><h2>Sistem K Dulu, Energy Star Menyusul</h2><p>Produk perdana dirilis di platform resmi Sistem K sebelum hadir di Energy Star.</p></div>
+  <div class="flow reveal">
+   <div class="step now"><div class="ic">✦</div><small>TAHAP 1 · SEKARANG</small><h3>Rilis Perdana di Sistem K</h3><p>Produk diperkenalkan dan dirilis pertama kali lewat platform resmi Sistem K.</p></div>
+   <div class="arrow">➜</div>
+   <div class="step"><div class="ic">★</div><small>TAHAP 2 · MENYUSUL</small><h3>Hadir di Energy Star</h3><p>Setelah rilis perdana di Sistem K, produk menyusul hadir di Energy Star.</p></div>
+  </div>
+ </div>
+
+ ${accessHTML()}
+
+ <div class="sec" style="padding-top:0"><p class="note">Informasi di halaman ini bersifat pengenalan produk dan dapat berubah sewaktu-waktu. Nilai produk dapat naik maupun turun, sehingga hasilnya bisa berupa keuntungan maupun kerugian. Tidak ada jaminan hasil. Fitur, jadwal, dan ketersediaan mengikuti pengumuman resmi Sistem K.</p></div>`;
+ tick();
+}
+
+/* ================= AKSES ENERGY STAR + SALURAN RESMI ================= */
+function accessHTML(){
+ const E=ENERGY_STAR, btns=[];
+ if(E.loginUrl) btns.push(`<a class="btn" href="${E.loginUrl}" target="_blank" rel="noopener">🔑 MASUK ENERGY STAR</a>`);
+ if(E.registerUrl) btns.push(`<a class="btn ghost" href="${E.registerUrl}" target="_blank" rel="noopener">DAFTAR AKUN</a>`);
+ if(E.appUrl) btns.push(`<a class="btn ghost" href="${E.appUrl}" target="_blank" rel="noopener">BUKA ENERGY STAR</a>`);
+ const ch=CHANNELS.filter(c=>c.url).map(c=>`<a class="chan" href="${c.url}" target="_blank" rel="noopener"><i>${c.icon}</i>${c.label}</a>`).join('');
+ return `<div class="sec" id="wl" style="padding-top:0"><div class="heading"><small>LANJUTKAN</small><h2>Akses Energy Star</h2><p>${btns.length?'Tautan akses Energy Star tersedia di bawah.':'Tautan Energy Star akan tersedia setelah rilis perdana di Sistem K.'}</p></div>${btns.length?`<div class="access">${btns.join('')}</div>`:''}${ch?`<p class="chtitle">SALURAN RESMI SISTEM K</p><div class="chans">${ch}</div>`:''}</div>`;
+}
+
+/* ================= ANIMASI MUNCUL ================= */
+let io;
+function observeReveal(){
+ if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));return}
+ io=io||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+ document.querySelectorAll('.reveal:not(.in)').forEach(e=>io.observe(e));
+}
+
+/* ================= INIT ================= */
+applySettings(loadSettings());
+$('launchCd').innerHTML=countdownHTML();
+renderSpot();renderStage();renderNews();renderLatest();renderGallery();calcUI();
+setInterval(tick,1000);tick();
+(function(){
+ const h=location.hash.slice(1);
+ if(h==='admin')openAdmin(true);else showPage(h&&$(h)?h:'home',true);
+ observeReveal();
+})();
+</script>
+</body>
+</html>
