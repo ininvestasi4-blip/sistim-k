@@ -4,13 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SISTEM K | Official News & Product Stage</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <style>
 :root{--gold:#d7b45b;--gold2:#f2d98a;--bg:#090a0c;--panel:#151619;--muted:#aaa}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:var(--bg);color:#fff}
 header{background:#101114;border-bottom:1px solid #49391c;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{font-size:25px;font-weight:bold;letter-spacing:4px;color:var(--gold);cursor:pointer}
+.logo{font-size:25px;font-weight:bold;letter-spacing:4px;color:var(--gold);cursor:pointer;display:flex;align-items:center;gap:12px}
+.logoimg{height:46px;width:auto;display:block}
+@media(max-width:600px){.logo{font-size:18px;letter-spacing:2px}.logoimg{height:36px}}
 nav{display:flex;gap:20px;flex-wrap:wrap}
 nav button{background:none;border:0;color:#ddd;cursor:pointer;font-size:13px;padding:4px 0;border-bottom:2px solid transparent}
 nav button:hover,nav button.on{color:var(--gold);border-bottom-color:var(--gold)}
@@ -192,7 +196,7 @@ footer strong{color:var(--gold)}
 <body>
 
 <header>
- <div class="logo" onclick="showPage('home')">SISTEM K</div>
+ <div class="logo" onclick="showPage('home')"><img src="logo.png" alt="Sistem K" class="logoimg">SISTEM K</div>
  <nav id="nav">
   <button data-p="home" onclick="showPage('home')">Beranda</button>
   <button data-p="news" onclick="showPage('news')">Berita</button>
